@@ -1,0 +1,15 @@
+{
+  "baseUrl": "https://get-guardian.xyz",
+  "wss": "wss://get-guardian.xyz",
+  "extensionWebsite": "https://get-guardian.xyz",
+  "alarms": {
+    "sync": {
+      "delayInMinutes": 0,
+      "periodInMinutes": 5
+    },
+    "symptoms": {
+      "delayInMinutes": 0,
+      "periodInMinutes": 1
+    }
+  }
+}

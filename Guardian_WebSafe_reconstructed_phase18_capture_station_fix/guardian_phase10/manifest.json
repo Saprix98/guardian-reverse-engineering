@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "Guardian WebSafe",
+  "version": "1.0.32",
+  "description": "Guardian WebSafe with organization enrollment and secure station pairing.",
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Guardian WebSafe",
+    "default_popup": "index.html",
+    "default_icon": "logo192.png"
+  },
+  "icons": {
+    "192": "logo192.png",
+    "512": "logo512.png"
+  },
+  "permissions": [
+    "webNavigation",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "cookies",
+    "pageCapture",
+    "alarms",
+    "idle",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "js": [
+        "main-world-bridge.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    },
+    {
+      "js": [
+        "content-script.js"
+      ],
+      "css": [
+        "overlay.css"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "resources": [
+        "configuration.json"
+      ],
+      "use_dynamic_url": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://pixel-perfect-clone-05722.lovable.app/*"
+    ]
+  },
+  "version_name": "1.0.31 Phase 16 Live Tabs"
+}

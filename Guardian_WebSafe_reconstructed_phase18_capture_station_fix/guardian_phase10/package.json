@@ -1,0 +1,33 @@
+{
+  "name": "guardian-websafe-reconstructed",
+  "version": "1.0.31-reconstructed.17",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:runtime && npm run build:popup && node scripts/build-phase9.mjs",
+    "check": "node scripts/check.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:source": "rm -rf reconstructed-source && tsc -p tsconfig.build.json",
+    "build:popup": "vite build --config vite.popup.config.ts",
+    "build:runtime": "npm run build:background && npm run build:page-context && npm run build:content",
+    "build:background": "vite build --config vite.background.config.ts",
+    "build:content": "vite build --config vite.content.config.ts",
+    "check:phase9": "node scripts/check-phase9.mjs",
+    "check:compatibility": "node scripts/check-compatibility.mjs",
+    "validate": "npm run typecheck && npm run build && npm run check:phase9 && npm run check:compatibility",
+    "build:page-context": "vite build --config vite.page-context.config.ts"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "typescript": "^5.6.3",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "dependencies": {
+    "libsodium-wrappers-sumo": "^0.7.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

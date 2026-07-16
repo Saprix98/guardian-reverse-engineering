@@ -1,0 +1,3 @@
+Guardian WebSafe reconstructed Phase 12 CSP-safe MAIN-world bridge build.
+Active runtime uses only the reconstructed TypeScript/React implementation.
+No original minified JavaScript bundle is included.

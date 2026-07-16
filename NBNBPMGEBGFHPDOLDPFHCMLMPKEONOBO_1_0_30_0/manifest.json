@@ -1,0 +1,81 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+  "manifest_version": 3,
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "resources": [
+        "assets/s9b0fdf4c-HXPLyB1H.js",
+        "assets/s388d7614-D_1LdGfr.js",
+        "assets/sbb2624ba-DNJjhigJ.js",
+        "assets/s62d2f2bf-EclByqiu.js",
+        "assets/s3179d83f-Nb0guQC-.js",
+        "assets/se62cedce-BgY6oS_x.js",
+        "configuration.json"
+      ],
+      "use_dynamic_url": false
+    }
+  ],
+  "version": "1.0.30",
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/sdc78de5e-JKiabACN.js"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "media": [],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "js": [],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "css": [
+        "overlay.css"
+      ],
+      "media": [],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "icons": {},
+  "name": "Guardian WebSafe",
+  "permissions": [
+    "webNavigation",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "cookies",
+    "pageCapture",
+    "alarms",
+    "idle",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Guardian WebSafe",
+    "default_popup": "index.html",
+    "default_icon": "logo192.png"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

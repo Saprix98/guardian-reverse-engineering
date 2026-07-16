@@ -1,0 +1,79 @@
+{
+  "manifest_version": 3,
+  "name": "Guardian WebSafe",
+  "version": "1.0.30",
+  "action": {
+    "default_title": "Popup",
+    "default_popup": "index.html",
+    "default_icon": "logo192.png"
+  },
+  "icons": {},
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "activeTab",
+    "pageCapture",
+    "idle",
+    "scripting",
+    "cookies",
+    "webNavigation"
+  ],
+  "content_scripts": [
+    {
+      "js": [
+        "assets/sdc78de5e-JKiabACN.js"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "media": [],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "js": [],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "css": [
+        "overlay.css"
+      ],
+      "media": [],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "resources": [
+        "configuration.json",
+        "assets/s3179d83f-Nb0guQC-.js",
+        "assets/s62d2f2bf-EclByqiu.js",
+        "assets/s9b0fdf4c-HXPLyB1H.js",
+        "assets/sbb2624ba-DNJjhigJ.js",
+        "assets/se62cedce-BgY6oS_x.js",
+        "assets/s388d7614-D_1LdGfr.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

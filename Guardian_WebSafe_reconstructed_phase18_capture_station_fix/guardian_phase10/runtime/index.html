@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="manifest" href="assets/s38d1b649-7xMWMjm9.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Chrome Extension Popup</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 400px;
+        height: 600px;
+        overflow: hidden;
+        position: relative;
+      }
+      #root {
+        width: 400px;
+        height: 600px;
+        overflow: hidden;
+        position: relative;
+      }
+      #initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 400px;
+        height: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #ffffff;
+        z-index: 9999;
+      }
+      .loader-spinner {
+        width: 60px;
+        height: 60px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      .loader-text {
+        margin-top: 20px;
+        font-size: 16px;
+        font-weight: 600;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+      }
+    </style>
+    <script type="module" crossorigin src="popup-entry.js"></script>
+    <link rel="modulepreload" crossorigin href="assets/sbb2624ba-DNJjhigJ.js">
+    <link rel="modulepreload" crossorigin href="assets/s3179d83f-Nb0guQC-.js">
+    <link rel="stylesheet" crossorigin href="assets/sd44f7e9a-DVLLg9N9.css">
+  </head>
+  <body>
+    <div id="initial-loader" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff;">
+      <div class="loader-spinner" style="border-top-color: #ffffff;"></div>
+      <div class="loader-text">Loading Security...</div>
+    </div>
+    <div id="root"></div>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+  </body>
+</html>

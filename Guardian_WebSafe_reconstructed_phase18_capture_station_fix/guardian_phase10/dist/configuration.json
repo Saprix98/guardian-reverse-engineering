@@ -1,0 +1,16 @@
+{
+  "baseUrl": "https://pixel-perfect-clone-05722.lovable.app",
+  "wss": "wss://guardian-ws-2.fly.dev/ws/notifications",
+  "webSocketUrl": "wss://guardian-ws-2.fly.dev/ws/notifications",
+  "extensionWebsite": "https://pixel-perfect-clone-05722.lovable.app",
+  "alarms": {
+    "sync": {
+      "delayInMinutes": 0,
+      "periodInMinutes": 5
+    },
+    "symptoms": {
+      "delayInMinutes": 0,
+      "periodInMinutes": 1
+    }
+  }
+}
